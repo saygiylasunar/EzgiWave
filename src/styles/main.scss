@@ -1,30 +1,43 @@
-// src/styles/main.scss
-
 @use "./_palette.scss" as *;
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #0b1217;
+}
+
 body {
-  background-color: $color-bg;
-  color: $text-main;
-  font-family: "Inter", sans-serif;
   margin: 0;
-  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #0b1217;
+  color: #e8f0ed;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
 }
 
 button {
-  background-color: $color-primary;
-  color: $text-inverse;
-  border: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+}
 
-  &:hover {
-    background-color: $color-success;
-  }
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #98f4d1;
+  outline-offset: 4px;
+}
 
-  &:focus {
-    outline: none;
-    box-shadow: $focus-ring;
-  }
+::selection {
+  background: #316f60;
+  color: #ffffff;
 }

@@ -1,8 +1,11 @@
-// src/components/SlotContainer.jsx
-import React, { useEffect, useRef, useState } from "react";
-import "../styles/components/SlotContainer.scss";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import WaveformViewer from "./WaveformViewer"; // 📈 waveform entegre
+import WaveformViewer from "./WaveformViewer";
+import "../styles/components/SlotContainer.scss";
+
+const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+const formatPan = (value) =>
+  value === 0 ? "C" : `${Math.round(Math.abs(value) * 100)}${value < 0 ? "L" : "R"}`;
 
 const SlotContainer = () => {
   const { t } = useTranslation();
@@ -17,31 +20,33 @@ const SlotContainer = () => {
     };
   }, []);
 
-  const addSlot = async () => {
+  const addSlot = () => {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = "audio/*";
-    input.click();
 
     input.onchange = () => {
-      const file = input.files[0];
-      if (file) {
-        const audioUrl = URL.createObjectURL(file);
-        objectUrlsRef.current.add(audioUrl);
-        const newSlot = {
-          id: Date.now(),
+      const file = input.files?.[0];
+      if (!file) return;
+
+      const audioUrl = URL.createObjectURL(file);
+      objectUrlsRef.current.add(audioUrl);
+      setSlots((previous) => [
+        ...previous,
+        {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
           file,
           audioUrl,
           fileName: file.name,
-          progress: 0,
           volume: 100,
           pan: 0,
           mute: false,
           solo: false,
-        };
-        setSlots((prev) => [...prev, newSlot]);
-      }
+        },
+      ]);
     };
+
+    input.click();
   };
 
   const removeSlot = (id) => {
@@ -50,109 +55,160 @@ const SlotContainer = () => {
       URL.revokeObjectURL(slot.audioUrl);
       objectUrlsRef.current.delete(slot.audioUrl);
     }
-    setSlots((prev) => prev.filter((item) => item.id !== id));
+    setSlots((previous) => previous.filter((item) => item.id !== id));
   };
 
   const updateSlot = (id, changes) => {
-    setSlots((prev) =>
-      prev.map((slot) => (slot.id === id ? { ...slot, ...changes } : slot))
+    setSlots((previous) =>
+      previous.map((slot) => (slot.id === id ? { ...slot, ...changes } : slot))
     );
   };
 
   return (
     <div className="slot-container-wrapper">
-      <div className="slot-container">
-        {slots.map((slot, index) => (
-          <div className="slot" key={slot.id}>
-            {/* ÜST BAR */}
-            <div className="slot-header">
-              <span>🎵 Track #{index + 1}</span>
-              <span className="slot-filename">{slot.fileName}</span>
-              <button
-                className="remove-slot-button"
-                onClick={() => removeSlot(slot.id)}
-              >
-                {t("controls.removeTrack")}
-              </button>
-            </div>
-
-            {/* ANA YAPI */}
-            <div className="slot-body">
-              {/* ALT BLOK: waveform + kontroller */}
-              <div className="slot-bottom">
-                {/* Sol: waveform */}
-                <div className="slot-waveform">
-                  {slot.file && (
-                    <WaveformViewer audioUrl={slot.audioUrl} />
-                  )}
-                </div>
-
-                {/* Sağ: 3 satırlı kontroller */}
-                <div className="slot-control-blocks">
-                  <div className="slot-controls-compact">
-                    <button
-                      className={`control-btn ${slot.solo ? "active" : ""}`}
-                      onClick={() => updateSlot(slot.id, { solo: !slot.solo })}
-                      title="Solo"
-                    >
-                      S
-                    </button>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      value={slot.volume}
-                      onChange={(e) =>
-                        updateSlot(slot.id, {
-                          volume: parseInt(e.target.value),
-                        })
-                      }
-                      className="volume-slider tiny"
-                      title="Volume"
-                    />
-                  </div>
-
-                  <div className="slot-controls-compact">
-                    <button
-                      className={`control-btn ${slot.mute ? "active" : ""}`}
-                      onClick={() => updateSlot(slot.id, { mute: !slot.mute })}
-                      title="Mute"
-                    >
-                      M
-                    </button>
-                    <input
-                      type="range"
-                      min="-1"
-                      max="1"
-                      step="0.01"
-                      value={slot.pan}
-                      onChange={(e) =>
-                        updateSlot(slot.id, { pan: parseFloat(e.target.value) })
-                      }
-                      className="pan-slider tiny"
-                      title="Stereo Pan"
-                    />
-                  </div>
-
-                  <div className="slot-controls-compact">
-                    <span className="instrument-icon" title="Instrument">
-                      🎹
-                    </span>
-                    <span className="bpm-placeholder">BPM: —</span>
-                    <span className="note-placeholder">🎵 C#</span>
-                  </div>
-                </div>
-              </div>
+      <main className="studio-shell">
+        <header className="studio-topbar">
+          <div className="studio-brand">
+            <span className="brand-mark" aria-hidden="true">
+              <i /><i /><i /><i /><i />
+            </span>
+            <div className="brand-lockup">
+              <span className="brand-title">EZGI<span>WAVE</span><b>.</b></span>
+              <span className="brand-subtitle">AUDIO WORKSPACE</span>
             </div>
           </div>
-        ))}
-        {/* ➕ Add Track */}
-        <div className="add-track-container">
-          <button className="add-slot-button" onClick={addSlot}>
-            {t("controls.addTrack")}
-          </button>
-        </div>
-      </div>
+          <span className="session-badge"><i aria-hidden="true" /> LOCAL SESSION <span>· ALPHA</span></span>
+        </header>
+
+        <section className="studio-hero" aria-label="Workspace overview">
+          <div className="hero-copy">
+            <span className="eyebrow">YOUR CREATIVE SPACE <span aria-hidden="true">/</span> 001</span>
+            <h1>Every sound,<br /><em>in its place.</em></h1>
+            <p>A quieter workspace to explore waveforms and keep your tracks organized. Nothing more than you need.</p>
+          </div>
+          <div className="session-card">
+            <div className="session-card-top"><span>SESSION OVERVIEW</span><span className="card-cross" aria-hidden="true">✳</span></div>
+            <div className="session-count">{String(slots.length).padStart(2, "0")}</div>
+            <span className="session-count-label">{slots.length === 1 ? "TRACK LOADED" : "TRACKS LOADED"}</span>
+            <div className="decorative-wave" aria-hidden="true">
+              {[14, 25, 19, 37, 49, 28, 17, 40, 27, 49, 22, 33, 17, 45, 29, 19, 38, 25, 15].map((height, index) => (
+                <i key={index} style={{ height }} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="track-panel" aria-label="Track rack">
+          <div className="panel-heading">
+            <div>
+              <span className="eyebrow">01 / CHANNEL STRIP</span>
+              <h2>Track rack</h2>
+            </div>
+            <span className="track-total"><span className="track-total-dot" /> {String(slots.length).padStart(2, "0")} AUDIO FILES</span>
+          </div>
+
+          {slots.length === 0 ? (
+            <div className="empty-state">
+              <div className="empty-art" aria-hidden="true"><span className="empty-art-line" /><span className="empty-art-pulse" /></div>
+              <h3>Start with a sound.</h3>
+              <p>Import an audio file to see its waveform and work with individual track controls.</p>
+              <button className="add-slot-button" type="button" onClick={addSlot}>
+                <span className="button-plus" aria-hidden="true">＋</span> {t("controls.addTrack")} <span aria-hidden="true">↗</span>
+              </button>
+              <span className="empty-note">YOUR FILES STAY IN THIS BROWSER SESSION</span>
+            </div>
+          ) : (
+            <>
+              <div className="track-list">
+                {slots.map((slot, index) => (
+                  <article className="slot" key={slot.id}>
+                    <div className="slot-header">
+                      <div className="track-identity">
+                        <span className="track-number">{String(index + 1).padStart(2, "0")}</span>
+                        <div className="track-details">
+                          <strong className="slot-filename" title={slot.fileName}>{slot.fileName}</strong>
+                          <span className="track-file-info">LOCAL AUDIO <span aria-hidden="true">·</span> {formatSize(slot.file.size)}</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="remove-slot-button"
+                        aria-label={`${t("controls.removeTrack")}: ${slot.fileName}`}
+                        title={t("controls.removeTrack")}
+                        onClick={() => removeSlot(slot.id)}
+                      >
+                        <span aria-hidden="true">×</span>
+                      </button>
+                    </div>
+
+                    <div className="slot-body">
+                      <div className="slot-waveform">
+                        <div className="waveform-caption"><span>WAVEFORM</span><span>PREVIEW</span></div>
+                        <WaveformViewer audioUrl={slot.audioUrl} />
+                        <div className="waveform-bottom"><span>◦ AUDIO SIGNAL</span><span>LOCAL FILE</span></div>
+                      </div>
+
+                      <div className="slot-control-blocks">
+                        <div className="control-group">
+                          <label htmlFor={`volume-${slot.id}`}>LEVEL <output>{slot.volume}%</output></label>
+                          <input
+                            id={`volume-${slot.id}`}
+                            type="range"
+                            min="0"
+                            max="100"
+                            value={slot.volume}
+                            onChange={(event) => updateSlot(slot.id, { volume: Number(event.target.value) })}
+                            style={{ "--range-fill": `${slot.volume}%` }}
+                          />
+                        </div>
+                        <div className="control-group">
+                          <label htmlFor={`pan-${slot.id}`}>PAN <output>{formatPan(slot.pan)}</output></label>
+                          <input
+                            id={`pan-${slot.id}`}
+                            type="range"
+                            min="-1"
+                            max="1"
+                            step="0.01"
+                            value={slot.pan}
+                            onChange={(event) => updateSlot(slot.id, { pan: Number(event.target.value) })}
+                            style={{ "--range-fill": `${(slot.pan + 1) * 50}%` }}
+                          />
+                        </div>
+                        <div className="toggle-group">
+                          <button
+                            type="button"
+                            className={`control-btn ${slot.solo ? "active" : ""}`}
+                            aria-pressed={slot.solo}
+                            onClick={() => updateSlot(slot.id, { solo: !slot.solo })}
+                          >SOLO</button>
+                          <button
+                            type="button"
+                            className={`control-btn ${slot.mute ? "active" : ""}`}
+                            aria-pressed={slot.mute}
+                            onClick={() => updateSlot(slot.id, { mute: !slot.mute })}
+                          >MUTE</button>
+                          <span className="track-analysis-label">BPM <b>—</b></span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="panel-actions">
+                <button type="button" className="add-slot-button" onClick={addSlot}>
+                  <span className="button-plus" aria-hidden="true">＋</span> {t("controls.addTrack")} <span aria-hidden="true">↗</span>
+                </button>
+                <span>LOCAL FILES / NO UPLOAD</span>
+              </div>
+            </>
+          )}
+        </section>
+
+        <footer className="studio-footer">
+          <span>EZGIWAVE <span aria-hidden="true">/</span> AUDIO COMPANION</span>
+          <span>MADE FOR THE CREATIVE PROCESS · ALPHA</span>
+        </footer>
+      </main>
     </div>
   );
 };
