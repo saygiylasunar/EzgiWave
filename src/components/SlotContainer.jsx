@@ -1,5 +1,5 @@
 // src/components/SlotContainer.jsx
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "../styles/components/SlotContainer.scss";
 import { useTranslation } from "react-i18next";
 import WaveformViewer from "./WaveformViewer"; // 📈 waveform entegre
@@ -7,6 +7,15 @@ import WaveformViewer from "./WaveformViewer"; // 📈 waveform entegre
 const SlotContainer = () => {
   const { t } = useTranslation();
   const [slots, setSlots] = useState([]);
+  const objectUrlsRef = useRef(new Set());
+
+  useEffect(() => {
+    const objectUrls = objectUrlsRef.current;
+    return () => {
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
+      objectUrls.clear();
+    };
+  }, []);
 
   const addSlot = async () => {
     const input = document.createElement("input");
@@ -17,9 +26,12 @@ const SlotContainer = () => {
     input.onchange = () => {
       const file = input.files[0];
       if (file) {
+        const audioUrl = URL.createObjectURL(file);
+        objectUrlsRef.current.add(audioUrl);
         const newSlot = {
           id: Date.now(),
           file,
+          audioUrl,
           fileName: file.name,
           progress: 0,
           volume: 100,
@@ -33,7 +45,12 @@ const SlotContainer = () => {
   };
 
   const removeSlot = (id) => {
-    setSlots(slots.filter((slot) => slot.id !== id));
+    const slot = slots.find((item) => item.id === id);
+    if (slot) {
+      URL.revokeObjectURL(slot.audioUrl);
+      objectUrlsRef.current.delete(slot.audioUrl);
+    }
+    setSlots((prev) => prev.filter((item) => item.id !== id));
   };
 
   const updateSlot = (id, changes) => {
@@ -55,7 +72,7 @@ const SlotContainer = () => {
                 className="remove-slot-button"
                 onClick={() => removeSlot(slot.id)}
               >
-                {t("modals.cancel")}
+                {t("controls.removeTrack")}
               </button>
             </div>
 
@@ -66,7 +83,7 @@ const SlotContainer = () => {
                 {/* Sol: waveform */}
                 <div className="slot-waveform">
                   {slot.file && (
-                    <WaveformViewer audioUrl={URL.createObjectURL(slot.file)} />
+                    <WaveformViewer audioUrl={slot.audioUrl} />
                   )}
                 </div>
 
@@ -127,10 +144,6 @@ const SlotContainer = () => {
                 </div>
               </div>
             </div>
-            {/* WAVEFORM */}
-            {slot.file && (
-              <WaveformViewer audioUrl={URL.createObjectURL(slot.file)} />
-            )}
           </div>
         ))}
         {/* ➕ Add Track */}
