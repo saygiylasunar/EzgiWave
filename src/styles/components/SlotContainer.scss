@@ -214,6 +214,18 @@ $muted-light: #abbfc0;
   box-shadow: 0 32px 70px rgba(2, 7, 10, 0.24);
 }
 
+.track-panel.is-file-drop-target {
+  outline: 2px solid $accent;
+  outline-offset: 4px;
+}
+
+.track-import-status:not(:empty) {
+  padding: 12px 20px;
+  border-bottom: 1px solid $border;
+  color: #ffc99e;
+  font-size: 13px;
+}
+
 .panel-heading {
   min-height: 128px;
   padding: 30px 36px 26px;

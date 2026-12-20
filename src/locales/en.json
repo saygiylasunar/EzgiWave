@@ -4,6 +4,9 @@
     "description": "Multi-track audio assistant for creative sound design."
   },
   "controls": {
+    "importAudio": "Import audio",
+    "filesSkipped_one": "{{count}} empty or non-audio file skipped.",
+    "filesSkipped_other": "{{count}} empty or non-audio files skipped.",
     "play": "Play",
     "pause": "Pause",
     "rewind": "Rewind",

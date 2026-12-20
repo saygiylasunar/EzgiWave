@@ -3,6 +3,9 @@ import { useTranslation } from "react-i18next";
 import WaveformViewer from "./WaveformViewer";
 import "../styles/components/SlotContainer.scss";
 
+const audioExtension = /\.(aac|aif|aiff|alac|flac|m4a|mp3|ogg|opus|wav|wave|weba|wma)$/i;
+const hasFiles = (event) => event.dataTransfer.types.includes("Files");
+
 const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 const formatPan = (value) =>
   value === 0 ? "C" : `${Math.round(Math.abs(value) * 100)}${value < 0 ? "L" : "R"}`;
@@ -10,6 +13,11 @@ const formatPan = (value) =>
 const SlotContainer = () => {
   const { t } = useTranslation();
   const [slots, setSlots] = useState([]);
+  const [draggingFiles, setDraggingFiles] = useState(false);
+  const [rejectedCount, setRejectedCount] = useState(0);
+  const fileInputRef = useRef(null);
+  const dragDepthRef = useRef(0);
+  const nextIdRef = useRef(0);
   const objectUrlsRef = useRef(new Set());
 
   useEffect(() => {
@@ -20,33 +28,51 @@ const SlotContainer = () => {
     };
   }, []);
 
-  const addSlot = () => {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = "audio/*";
-
-    input.onchange = () => {
-      const file = input.files?.[0];
-      if (!file) return;
-
+  const importFiles = (files) => {
+    const batch = [];
+    let rejected = 0;
+    for (const file of files) {
+      if (file.size === 0 || (!file.type.startsWith("audio/") && !audioExtension.test(file.name))) {
+        rejected += 1;
+        continue;
+      }
       const audioUrl = URL.createObjectURL(file);
       objectUrlsRef.current.add(audioUrl);
-      setSlots((previous) => [
-        ...previous,
-        {
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-          file,
-          audioUrl,
-          fileName: file.name,
-          volume: 100,
-          pan: 0,
-          mute: false,
-          solo: false,
-        },
-      ]);
-    };
+      batch.push({
+        id: String(++nextIdRef.current),
+        file,
+        audioUrl,
+        fileName: file.name,
+        volume: 100,
+        pan: 0,
+        mute: false,
+        solo: false,
+      });
+    }
+    setRejectedCount(rejected);
+    if (batch.length) setSlots((previous) => [...previous, ...batch]);
+  };
 
-    input.click();
+  const addSlot = () => fileInputRef.current?.click();
+
+  const handleDragEnter = (event) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    dragDepthRef.current += 1;
+    setDraggingFiles(true);
+  };
+
+  const handleDragLeave = () => {
+    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
+    if (dragDepthRef.current === 0) setDraggingFiles(false);
+  };
+
+  const handleDrop = (event) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    dragDepthRef.current = 0;
+    setDraggingFiles(false);
+    importFiles(event.dataTransfer.files);
   };
 
   const removeSlot = (id) => {
@@ -98,7 +124,29 @@ const SlotContainer = () => {
           </div>
         </section>
 
-        <section className="track-panel" aria-label="Track rack">
+        <section
+          className={`track-panel${draggingFiles ? " is-file-drop-target" : ""}`}
+          aria-label="Track rack"
+          onDragEnter={handleDragEnter}
+          onDragLeave={handleDragLeave}
+          onDragOver={(event) => {
+            if (!hasFiles(event)) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "copy";
+          }}
+          onDrop={handleDrop}
+        >
+          <input
+            hidden
+            ref={fileInputRef}
+            type="file"
+            accept="audio/*,.aac,.aiff,.flac,.m4a,.mp3,.ogg,.opus,.wav,.weba"
+            multiple
+            onChange={(event) => {
+              importFiles(event.currentTarget.files ?? []);
+              event.currentTarget.value = "";
+            }}
+          />
           <div className="panel-heading">
             <div>
               <span className="eyebrow">01 / CHANNEL STRIP</span>
@@ -107,13 +155,17 @@ const SlotContainer = () => {
             <span className="track-total"><span className="track-total-dot" /> {String(slots.length).padStart(2, "0")} AUDIO FILES</span>
           </div>
 
+          <div className="track-import-status" role="status">
+            {rejectedCount > 0 && t("controls.filesSkipped", { count: rejectedCount })}
+          </div>
+
           {slots.length === 0 ? (
             <div className="empty-state">
               <div className="empty-art" aria-hidden="true"><span className="empty-art-line" /><span className="empty-art-pulse" /></div>
               <h3>Start with a sound.</h3>
-              <p>Import an audio file to see its waveform and work with individual track controls.</p>
+              <p>Choose audio files or drop them here to open each one on its own track.</p>
               <button className="add-slot-button" type="button" onClick={addSlot}>
-                <span className="button-plus" aria-hidden="true">＋</span> {t("controls.addTrack")} <span aria-hidden="true">↗</span>
+                <span className="button-plus" aria-hidden="true">＋</span> {t("controls.importAudio")} <span aria-hidden="true">↗</span>
               </button>
               <span className="empty-note">YOUR FILES STAY IN THIS BROWSER SESSION</span>
             </div>
@@ -196,9 +248,9 @@ const SlotContainer = () => {
               </div>
               <div className="panel-actions">
                 <button type="button" className="add-slot-button" onClick={addSlot}>
-                  <span className="button-plus" aria-hidden="true">＋</span> {t("controls.addTrack")} <span aria-hidden="true">↗</span>
+                  <span className="button-plus" aria-hidden="true">＋</span> {t("controls.importAudio")} <span aria-hidden="true">↗</span>
                 </button>
-                <span>LOCAL FILES / NO UPLOAD</span>
+                <span>DROP AUDIO HERE · NO UPLOAD</span>
               </div>
             </>
           )}
