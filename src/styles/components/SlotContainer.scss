@@ -654,3 +654,10 @@ $muted-light: #abbfc0;
   border: 1px solid #426a6e; border-radius: 4px; padding: 5px;
 }
 .track-details { min-width: 0; }
+
+.compact-rack .studio-hero,
+.compact-rack .waveform-caption,
+.compact-rack .waveform-bottom { display: none; }
+.compact-rack .slot-header,
+.compact-rack .slot-body { padding-top: 10px; padding-bottom: 10px; }
+.compact-rack .track-list { gap: 8px; }

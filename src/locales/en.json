@@ -23,7 +23,8 @@
     "moveDown": "Move track down",
     "trackName": "Track name",
     "save": "Save",
-    "renameHint": "Rename track (source: {{file}})"
+    "renameHint": "Rename track (source: {{file}})",
+    "compact": "Compact view"
   },
   "status": {
     "loading": "Reading audio…",

@@ -12,6 +12,7 @@ const SlotContainer = () => {
   const { t } = useTranslation();
   const [pauseSignal, setPauseSignal] = useState(0);
   const [renaming, setRenaming] = useState(null);
+  const [compact, setCompact] = useState(false);
   const [slots, setSlots] = useState([]);
   const [draggingFiles, setDraggingFiles] = useState(false);
   const [rejectedCount, setRejectedCount] = useState(0);
@@ -104,7 +105,7 @@ const SlotContainer = () => {
 
   return (
     <div className="slot-container-wrapper">
-      <main className="studio-shell">
+      <main className={`studio-shell${compact ? " compact-rack" : ""}`}>
         <header className="studio-topbar">
           <div className="studio-brand">
             <span className="brand-mark" aria-hidden="true">
@@ -165,6 +166,10 @@ const SlotContainer = () => {
               <h2>Track rack</h2>
             </div>
             <div className="rack-tools">
+              {slots.length > 0 && (
+                <button type="button" className="control-btn" aria-pressed={compact}
+                  onClick={() => setCompact((value) => !value)}>{t("controls.compact")}</button>
+              )}
               {slots.length > 0 && (
                 <button type="button" className="control-btn" onClick={() => setPauseSignal((value) => value + 1)}>
                   {t("controls.pauseAll")}
