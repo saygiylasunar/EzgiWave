@@ -9,7 +9,7 @@ const hasFiles = (event) => event.dataTransfer.types.includes("Files");
 const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
 const SlotContainer = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [pauseSignal, setPauseSignal] = useState(0);
   const [renaming, setRenaming] = useState(null);
   const [compact, setCompact] = useState(false);
@@ -128,22 +128,29 @@ const SlotContainer = () => {
             </span>
             <div className="brand-lockup">
               <span className="brand-title">EZGI<span>WAVE</span><b>.</b></span>
-              <span className="brand-subtitle">AUDIO WORKSPACE</span>
+              <span className="brand-subtitle">{t("workspace.subtitle")}</span>
             </div>
           </div>
-          <span className="session-badge"><i aria-hidden="true" /> LOCAL SESSION <span>· ALPHA</span></span>
+          <label className="studio-language">
+            <span className="visually-hidden">{t("workspace.language")}</span>
+            <select value={i18n.language} onChange={(event) => void i18n.changeLanguage(event.target.value)}>
+              <option value="en">EN</option>
+              <option value="tr">TR</option>
+            </select>
+          </label>
+          <span className="session-badge"><i aria-hidden="true" /> {t("workspace.localSession")} <span>· ALPHA</span></span>
         </header>
 
-        <section className="studio-hero" aria-label="Workspace overview">
+        <section className="studio-hero" aria-label={t("workspace.overview")}>
           <div className="hero-copy">
-            <span className="eyebrow">YOUR CREATIVE SPACE <span aria-hidden="true">/</span> 001</span>
-            <h1>Every sound,<br /><em>in its place.</em></h1>
-            <p>A quieter workspace to explore waveforms and keep your tracks organized. Nothing more than you need.</p>
+            <span className="eyebrow">{t("workspace.eyebrow")} <span aria-hidden="true">/</span> 001</span>
+            <h1>{t("workspace.heroFirst")}<br /><em>{t("workspace.heroSecond")}</em></h1>
+            <p>{t("workspace.heroBody")}</p>
           </div>
           <div className="session-card">
-            <div className="session-card-top"><span>SESSION OVERVIEW</span><span className="card-cross" aria-hidden="true">✳</span></div>
+            <div className="session-card-top"><span>{t("workspace.sessionOverview")}</span><span className="card-cross" aria-hidden="true">✳</span></div>
             <div className="session-count">{String(slots.length).padStart(2, "0")}</div>
-            <span className="session-count-label">{slots.length === 1 ? "TRACK LOADED" : "TRACKS LOADED"}</span>
+            <span className="session-count-label">{t("workspace.loaded", { count: slots.length })}</span>
             <div className="decorative-wave" aria-hidden="true">
               {[14, 25, 19, 37, 49, 28, 17, 40, 27, 49, 22, 33, 17, 45, 29, 19, 38, 25, 15].map((height, index) => (
                 <i key={index} style={{ height }} />
@@ -154,7 +161,7 @@ const SlotContainer = () => {
 
         <section
           className={`track-panel${draggingFiles ? " is-file-drop-target" : ""}`}
-          aria-label="Track rack"
+          aria-label={t("workspace.rack")}
           onDragEnter={handleDragEnter}
           onDragLeave={handleDragLeave}
           onDragOver={(event) => {
@@ -177,8 +184,8 @@ const SlotContainer = () => {
           />
           <div className="panel-heading">
             <div>
-              <span className="eyebrow">01 / CHANNEL STRIP</span>
-              <h2>Track rack</h2>
+              <span className="eyebrow">{t("workspace.channelStrip")}</span>
+              <h2>{t("workspace.rack")}</h2>
             </div>
             <div className="rack-tools">
               {slots.length > 0 && (
@@ -190,7 +197,7 @@ const SlotContainer = () => {
                   {t("controls.pauseAll")}
                 </button>
               )}
-              <span className="track-total"><span className="track-total-dot" /> {String(slots.length).padStart(2, "0")} AUDIO FILES</span>
+              <span className="track-total"><span className="track-total-dot" /> {String(slots.length).padStart(2, "0")} {t("workspace.audioFiles")}</span>
             </div>
           </div>
 
@@ -203,12 +210,12 @@ const SlotContainer = () => {
           {slots.length === 0 ? (
             <div className="empty-state">
               <div className="empty-art" aria-hidden="true"><span className="empty-art-line" /><span className="empty-art-pulse" /></div>
-              <h3>Start with a sound.</h3>
-              <p>Choose audio files or drop them here to open each one on its own track.</p>
+              <h3>{t("workspace.emptyTitle")}</h3>
+              <p>{t("workspace.emptyBody")}</p>
               <button className="add-slot-button" type="button" onClick={addSlot}>
                 <span className="button-plus" aria-hidden="true">＋</span> {t("controls.importAudio")} <span aria-hidden="true">↗</span>
               </button>
-              <span className="empty-note">YOUR FILES STAY IN THIS BROWSER SESSION</span>
+              <span className="empty-note">{t("workspace.localNote")}</span>
             </div>
           ) : (
             <>
@@ -239,7 +246,7 @@ const SlotContainer = () => {
                               title={t("controls.renameHint", { file: slot.fileName })}
                               onClick={() => setRenaming(slot.id)}>{slot.title || slot.fileName}</button>
                           )}
-                          <span className="track-file-info">LOCAL AUDIO <span aria-hidden="true">·</span> {formatSize(slot.file.size)}</span>
+                          <span className="track-file-info">{t("workspace.localAudio")} <span aria-hidden="true">·</span> {formatSize(slot.file.size)}</span>
                         </div>
                       </div>
                       <div className="track-actions">
@@ -263,18 +270,18 @@ const SlotContainer = () => {
 
                     <div className="slot-body">
                       <div className="slot-waveform">
-                        <div className="waveform-caption"><span>WAVEFORM</span><span>PREVIEW</span></div>
+                        <div className="waveform-caption"><span>{t("workspace.waveform")}</span><span>{t("workspace.preview")}</span></div>
                         <WaveformViewer
                           audioUrl={slot.audioUrl}
                           pauseSignal={pauseSignal}
                           gain={slot.mute || (hasSolo && !slot.solo) ? 0 : slot.volume / 100}
                         />
-                        <div className="waveform-bottom"><span>◦ AUDIO SIGNAL</span><span>LOCAL FILE</span></div>
+                        <div className="waveform-bottom"><span>{t("workspace.signal")}</span><span>{t("workspace.localFile")}</span></div>
                       </div>
 
                       <div className="slot-control-blocks">
                         <div className="control-group">
-                          <label htmlFor={`volume-${slot.id}`}>LEVEL <output>{slot.volume}%</output></label>
+                          <label htmlFor={`volume-${slot.id}`}>{t("workspace.level")} <output>{slot.volume}%</output></label>
                           <input
                             id={`volume-${slot.id}`}
                             type="range"
@@ -311,15 +318,15 @@ const SlotContainer = () => {
                 <button type="button" className="add-slot-button" onClick={addSlot}>
                   <span className="button-plus" aria-hidden="true">＋</span> {t("controls.importAudio")} <span aria-hidden="true">↗</span>
                 </button>
-                <span>DROP AUDIO HERE · NO UPLOAD</span>
+                <span>{t("workspace.dropNote")}</span>
               </div>
             </>
           )}
         </section>
 
         <footer className="studio-footer">
-          <span>EZGIWAVE <span aria-hidden="true">/</span> AUDIO COMPANION</span>
-          <span>MADE FOR THE CREATIVE PROCESS · ALPHA</span>
+          <span>EZGIWAVE <span aria-hidden="true">/</span> {t("workspace.footerApp")}</span>
+          <span>{t("workspace.footerNote")}</span>
         </footer>
       </main>
     </div>

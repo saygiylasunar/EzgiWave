@@ -1,0 +1,63 @@
+{
+  "workspace": {
+    "subtitle": "SES ÇALIŞMA ALANI",
+    "localSession": "YEREL OTURUM",
+    "overview": "Çalışma alanı özeti",
+    "eyebrow": "SES ATÖLYEN",
+    "heroFirst": "Her ses",
+    "heroSecond": "yerini bulsun.",
+    "heroBody": "Dalga formlarını incele, kanallarını düzenle ve seslerini dinle.",
+    "sessionOverview": "OTURUM ÖZETİ",
+    "channelStrip": "01 / KANALLAR",
+    "rack": "Ses kanalları",
+    "audioFiles": "SES DOSYASI",
+    "emptyTitle": "Bir sesle başla.",
+    "emptyBody": "Ses dosyalarını seç veya buraya bırak; her dosya ayrı bir kanalda açılır.",
+    "localNote": "DOSYALAR BU TARAYICI OTURUMUNDA KALIR",
+    "localAudio": "YEREL SES",
+    "waveform": "DALGA FORMU",
+    "preview": "ÖN DİNLEME",
+    "signal": "◦ SES SİNYALİ",
+    "localFile": "YEREL DOSYA",
+    "level": "SEVİYE",
+    "dropNote": "SESİ BURAYA BIRAK · SUNUCUYA YÜKLENMEZ",
+    "footerApp": "SES ATÖLYESİ",
+    "footerNote": "YARATICI ÇALIŞMALAR İÇİN · ALFA",
+    "loaded_one": "KANAL AÇIK",
+    "loaded_other": "KANAL AÇIK",
+    "language": "Dil"
+  },
+  "controls": {
+    "importAudio": "Ses içe aktar",
+    "filesSkipped_one": "{{count}} boş veya ses olmayan dosya atlandı.",
+    "filesSkipped_other": "{{count}} boş veya ses olmayan dosya atlandı.",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "pauseAll": "Tümünü duraklat",
+    "loop": "Döngü",
+    "playbackRate": "Oynatma hızı",
+    "volume": "Ses seviyesi",
+    "mute": "Sustur",
+    "solo": "Solo",
+    "removeTrack": "Kanalı kaldır",
+    "moveUp": "Kanalı yukarı taşı",
+    "moveDown": "Kanalı aşağı taşı",
+    "trackName": "Kanal adı",
+    "save": "Kaydet",
+    "renameHint": "Kanalı yeniden adlandır (kaynak: {{file}})",
+    "compact": "Kompakt görünüm",
+    "dropHint": "Ses kanallarını eklemek için bırak."
+  },
+  "status": {
+    "loading": "Ses okunuyor…",
+    "audioError": "Ses açılamadı. Başka bir dosya veya biçim dene.",
+    "playbackError": "Oynatma başlatılamadı. Tekrar dene.",
+    "silent": "Sessiz"
+  },
+  "track": {
+    "seek": "Oynatma konumu"
+  },
+  "modals": {
+    "cancel": "İptal"
+  }
+}

@@ -661,3 +661,9 @@ $muted-light: #abbfc0;
 .compact-rack .slot-header,
 .compact-rack .slot-body { padding-top: 10px; padding-bottom: 10px; }
 .compact-rack .track-list { gap: 8px; }
+
+.studio-language { margin-inline-start: auto; }
+.studio-language select {
+  min-height: 34px; padding: 0 8px; border-radius: 6px;
+  border: 1px solid #426a6e; color: #cfdfdb; background: #15272b;
+}

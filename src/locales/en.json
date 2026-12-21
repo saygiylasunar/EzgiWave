@@ -48,5 +48,33 @@
     "confirmDelete": "Are you sure you want to delete this track?",
     "ok": "OK",
     "cancel": "Cancel"
+  },
+  "workspace": {
+    "subtitle": "AUDIO WORKSPACE",
+    "localSession": "LOCAL SESSION",
+    "overview": "Workspace overview",
+    "eyebrow": "YOUR CREATIVE SPACE",
+    "heroFirst": "Every sound,",
+    "heroSecond": "in its place.",
+    "heroBody": "A quieter workspace to explore waveforms and keep your tracks organized. Nothing more than you need.",
+    "sessionOverview": "SESSION OVERVIEW",
+    "channelStrip": "01 / CHANNEL STRIP",
+    "rack": "Track rack",
+    "audioFiles": "AUDIO FILES",
+    "emptyTitle": "Start with a sound.",
+    "emptyBody": "Choose audio files or drop them here to open each one on its own track.",
+    "localNote": "YOUR FILES STAY IN THIS BROWSER SESSION",
+    "localAudio": "LOCAL AUDIO",
+    "waveform": "WAVEFORM",
+    "preview": "PREVIEW",
+    "signal": "◦ AUDIO SIGNAL",
+    "localFile": "LOCAL FILE",
+    "level": "LEVEL",
+    "dropNote": "DROP AUDIO HERE · NO UPLOAD",
+    "footerApp": "AUDIO COMPANION",
+    "footerNote": "MADE FOR THE CREATIVE PROCESS · ALPHA",
+    "loaded_one": "TRACK LOADED",
+    "loaded_other": "TRACKS LOADED",
+    "language": "Language"
   }
 }
