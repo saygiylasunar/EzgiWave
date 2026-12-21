@@ -11,3 +11,6 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px;
 }
 .waveform-transport .control-btn { min-height: 36px; }
+
+.waveform-seek { flex: 1 1 100px; min-width: 0; accent-color: #91edcc; }
+.waveform-clock { color: #a8c4be; font-size: 0.75rem; font-variant-numeric: tabular-nums; }

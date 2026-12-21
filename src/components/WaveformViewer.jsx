@@ -3,9 +3,16 @@ import { useTranslation } from "react-i18next";
 import "../styles/components/WaveformViewer.scss";
 import WaveSurfer from "wavesurfer.js";
 
+const clock = (seconds) => {
+  const total = Math.floor(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+};
+
 const WaveformViewer = ({ audioUrl }) => {
   const { t } = useTranslation();
   const [status, setStatus] = useState("loading");
+  const [duration, setDuration] = useState(0);
+  const [position, setPosition] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [playbackError, setPlaybackError] = useState(false);
   const player = useRef(null);
@@ -32,7 +39,13 @@ const WaveformViewer = ({ audioUrl }) => {
     waveform.on("finish", () => setPlaying(false));
     let disposed = false;
     const failed = () => { if (!disposed) setStatus("audioError"); };
-    waveform.on("ready", () => { if (!disposed) setStatus("ready"); });
+    waveform.on("ready", (seconds) => {
+      if (!disposed) {
+        setDuration(Number.isFinite(seconds) ? seconds : 0);
+        setStatus("ready");
+      }
+    });
+    waveform.on("timeupdate", setPosition);
     waveform.on("error", failed);
     waveform.load(audioUrl).catch(failed);
 
@@ -63,6 +76,17 @@ const WaveformViewer = ({ audioUrl }) => {
           <button type="button" className="control-btn" onClick={togglePlayback}>
             {t(playing ? "controls.pause" : "controls.play")}
           </button>
+          {duration > 0 && (
+            <>
+              <input
+                type="range" className="waveform-seek" aria-label={t("track.seek")}
+                aria-valuetext={`${clock(position)} / ${clock(duration)}`}
+                min="0" max={duration} step="any" value={Math.min(position, duration)}
+                onChange={(event) => player.current?.setTime(Number(event.target.value))}
+              />
+              <span className="waveform-clock">{clock(position)} / {clock(duration)}</span>
+            </>
+          )}
           {playbackError && <span role="status">{t("status.playbackError")}</span>}
         </div>
       )}
