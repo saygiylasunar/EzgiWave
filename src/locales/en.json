@@ -24,7 +24,8 @@
     "trackName": "Track name",
     "save": "Save",
     "renameHint": "Rename track (source: {{file}})",
-    "compact": "Compact view"
+    "compact": "Compact view",
+    "dropHint": "Drop to add audio tracks."
   },
   "status": {
     "loading": "Reading audio…",

@@ -22,6 +22,21 @@ const SlotContainer = () => {
   const objectUrlsRef = useRef(new Set());
 
   useEffect(() => {
+    const preventOutsideDrop = (event) => {
+      if (hasFiles(event) && !event.defaultPrevented) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "none";
+      }
+    };
+    window.addEventListener("dragover", preventOutsideDrop);
+    window.addEventListener("drop", preventOutsideDrop);
+    return () => {
+      window.removeEventListener("dragover", preventOutsideDrop);
+      window.removeEventListener("drop", preventOutsideDrop);
+    };
+  }, []);
+
+  useEffect(() => {
     const objectUrls = objectUrlsRef.current;
     return () => {
       objectUrls.forEach((url) => URL.revokeObjectURL(url));
@@ -180,7 +195,9 @@ const SlotContainer = () => {
           </div>
 
           <div className="track-import-status" role="status">
-            {rejectedCount > 0 && t("controls.filesSkipped", { count: rejectedCount })}
+            {rejectedCount > 0
+              ? t("controls.filesSkipped", { count: rejectedCount })
+              : draggingFiles ? t("controls.dropHint") : null}
           </div>
 
           {slots.length === 0 ? (
