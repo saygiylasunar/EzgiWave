@@ -214,6 +214,18 @@ $muted-light: #abbfc0;
   box-shadow: 0 32px 70px rgba(2, 7, 10, 0.24);
 }
 
+.track-panel.is-file-drop-target {
+  outline: 2px solid $accent;
+  outline-offset: 4px;
+}
+
+.track-import-status:not(:empty) {
+  padding: 12px 20px;
+  border-bottom: 1px solid $border;
+  color: #ffc99e;
+  font-size: 13px;
+}
+
 .panel-heading {
   min-height: 128px;
   padding: 30px 36px 26px;
@@ -623,4 +635,35 @@ $muted-light: #abbfc0;
 @media (prefers-reduced-motion: reduce) {
   .add-slot-button, .control-btn, .remove-slot-button { transition: none; }
   .add-slot-button:hover { transform: none; }
+}
+
+.rack-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.track-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; }
+.track-actions .control-btn { min-width: 34px; min-height: 34px; padding: 0 5px; }
+.track-actions .control-btn:disabled { opacity: 0.36; cursor: default; }
+
+.track-name-button {
+  display: block; max-width: 100%; padding: 0; border: 0; text-align: left;
+  background: none; cursor: text;
+}
+.track-name-button:hover { text-decoration: underline; }
+.track-rename { display: flex; flex-wrap: wrap; gap: 5px; }
+.track-rename input {
+  min-width: 0; width: 100%; color: #e4f5ed; background: #15272b;
+  border: 1px solid #426a6e; border-radius: 4px; padding: 5px;
+}
+.track-details { min-width: 0; }
+
+.compact-rack .studio-hero,
+.compact-rack .waveform-caption,
+.compact-rack .waveform-bottom { display: none; }
+.compact-rack .slot-header,
+.compact-rack .slot-body { padding-top: 10px; padding-bottom: 10px; }
+.compact-rack .track-list { gap: 8px; }
+
+.studio-language { margin-inline-start: auto; }
+.studio-language select {
+  min-height: 34px; padding: 0 8px; border-radius: 6px;
+  border: 1px solid #426a6e; color: #cfdfdb; background: #15272b;
 }

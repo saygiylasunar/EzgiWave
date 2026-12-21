@@ -4,6 +4,9 @@
     "description": "Multi-track audio assistant for creative sound design."
   },
   "controls": {
+    "importAudio": "Import audio",
+    "filesSkipped_one": "{{count}} empty or non-audio file skipped.",
+    "filesSkipped_other": "{{count}} empty or non-audio files skipped.",
     "play": "Play",
     "pause": "Pause",
     "rewind": "Rewind",
@@ -12,12 +15,25 @@
     "mute": "Mute",
     "solo": "Solo",
     "addTrack": "Add Track",
-    "removeTrack": "Remove Track"
+    "removeTrack": "Remove Track",
+    "pauseAll": "Pause all",
+    "playbackRate": "Playback speed",
+    "loop": "Loop",
+    "moveUp": "Move track up",
+    "moveDown": "Move track down",
+    "trackName": "Track name",
+    "save": "Save",
+    "renameHint": "Rename track (source: {{file}})",
+    "compact": "Compact view",
+    "dropHint": "Drop to add audio tracks."
   },
   "status": {
-    "loading": "Loading...",
+    "loading": "Reading audio…",
     "noTracks": "No tracks loaded",
-    "error": "An error occurred"
+    "error": "An error occurred",
+    "audioError": "This audio could not be opened. Try another file or format.",
+    "playbackError": "Could not start playback. Try again.",
+    "silent": "Silent"
   },
   "track": {
     "track": "Track",
@@ -32,5 +48,33 @@
     "confirmDelete": "Are you sure you want to delete this track?",
     "ok": "OK",
     "cancel": "Cancel"
+  },
+  "workspace": {
+    "subtitle": "AUDIO WORKSPACE",
+    "localSession": "LOCAL SESSION",
+    "overview": "Workspace overview",
+    "eyebrow": "YOUR CREATIVE SPACE",
+    "heroFirst": "Every sound,",
+    "heroSecond": "in its place.",
+    "heroBody": "A quieter workspace to explore waveforms and keep your tracks organized. Nothing more than you need.",
+    "sessionOverview": "SESSION OVERVIEW",
+    "channelStrip": "01 / CHANNEL STRIP",
+    "rack": "Track rack",
+    "audioFiles": "AUDIO FILES",
+    "emptyTitle": "Start with a sound.",
+    "emptyBody": "Choose audio files or drop them here to open each one on its own track.",
+    "localNote": "YOUR FILES STAY IN THIS BROWSER SESSION",
+    "localAudio": "LOCAL AUDIO",
+    "waveform": "WAVEFORM",
+    "preview": "PREVIEW",
+    "signal": "◦ AUDIO SIGNAL",
+    "localFile": "LOCAL FILE",
+    "level": "LEVEL",
+    "dropNote": "DROP AUDIO HERE · NO UPLOAD",
+    "footerApp": "AUDIO COMPANION",
+    "footerNote": "MADE FOR THE CREATIVE PROCESS · ALPHA",
+    "loaded_one": "TRACK LOADED",
+    "loaded_other": "TRACKS LOADED",
+    "language": "Language"
   }
 }
