@@ -638,3 +638,7 @@ $muted-light: #abbfc0;
 }
 
 .rack-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.track-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; }
+.track-actions .control-btn { min-width: 34px; min-height: 34px; padding: 0 5px; }
+.track-actions .control-btn:disabled { opacity: 0.36; cursor: default; }

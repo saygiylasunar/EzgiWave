@@ -18,7 +18,9 @@
     "removeTrack": "Remove Track",
     "pauseAll": "Pause all",
     "playbackRate": "Playback speed",
-    "loop": "Loop"
+    "loop": "Loop",
+    "moveUp": "Move track up",
+    "moveDown": "Move track down"
   },
   "status": {
     "loading": "Reading audio…",

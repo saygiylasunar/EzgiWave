@@ -82,6 +82,17 @@ const SlotContainer = () => {
     setSlots((previous) => previous.filter((item) => item.id !== id));
   };
 
+  const moveSlot = (id, delta) => {
+    setSlots((previous) => {
+      const index = previous.findIndex((slot) => slot.id === id);
+      const target = index + delta;
+      if (index < 0 || target < 0 || target >= previous.length) return previous;
+      const next = [...previous];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  };
+
   const updateSlot = (id, changes) => {
     setSlots((previous) =>
       previous.map((slot) => (slot.id === id ? { ...slot, ...changes } : slot))
@@ -189,6 +200,13 @@ const SlotContainer = () => {
                           <span className="track-file-info">LOCAL AUDIO <span aria-hidden="true">·</span> {formatSize(slot.file.size)}</span>
                         </div>
                       </div>
+                      <div className="track-actions">
+                        {slots.length > 1 && [-1, 1].map((delta) => (
+                          <button type="button" className="control-btn" key={delta}
+                            aria-label={t(delta < 0 ? "controls.moveUp" : "controls.moveDown")}
+                            disabled={index + delta < 0 || index + delta >= slots.length}
+                            onClick={() => moveSlot(slot.id, delta)}>{delta < 0 ? "↑" : "↓"}</button>
+                        ))}
                       <button
                         type="button"
                         className="remove-slot-button"
@@ -198,6 +216,7 @@ const SlotContainer = () => {
                       >
                         <span aria-hidden="true">×</span>
                       </button>
+                      </div>
                     </div>
 
                     <div className="slot-body">
