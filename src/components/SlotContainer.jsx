@@ -7,8 +7,6 @@ const audioExtension = /\.(aac|aif|aiff|alac|flac|m4a|mp3|ogg|opus|wav|wave|weba
 const hasFiles = (event) => event.dataTransfer.types.includes("Files");
 
 const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-const formatPan = (value) =>
-  value === 0 ? "C" : `${Math.round(Math.abs(value) * 100)}${value < 0 ? "L" : "R"}`;
 
 const SlotContainer = () => {
   const { t } = useTranslation();
@@ -44,7 +42,6 @@ const SlotContainer = () => {
         audioUrl,
         fileName: file.name,
         volume: 100,
-        pan: 0,
         mute: false,
         solo: false,
       });
@@ -89,6 +86,8 @@ const SlotContainer = () => {
       previous.map((slot) => (slot.id === id ? { ...slot, ...changes } : slot))
     );
   };
+
+  const hasSolo = slots.some((slot) => slot.solo);
 
   return (
     <div className="slot-container-wrapper">
@@ -196,7 +195,10 @@ const SlotContainer = () => {
                     <div className="slot-body">
                       <div className="slot-waveform">
                         <div className="waveform-caption"><span>WAVEFORM</span><span>PREVIEW</span></div>
-                        <WaveformViewer audioUrl={slot.audioUrl} />
+                        <WaveformViewer
+                          audioUrl={slot.audioUrl}
+                          gain={slot.mute || (hasSolo && !slot.solo) ? 0 : slot.volume / 100}
+                        />
                         <div className="waveform-bottom"><span>◦ AUDIO SIGNAL</span><span>LOCAL FILE</span></div>
                       </div>
 
@@ -213,33 +215,22 @@ const SlotContainer = () => {
                             style={{ "--range-fill": `${slot.volume}%` }}
                           />
                         </div>
-                        <div className="control-group">
-                          <label htmlFor={`pan-${slot.id}`}>PAN <output>{formatPan(slot.pan)}</output></label>
-                          <input
-                            id={`pan-${slot.id}`}
-                            type="range"
-                            min="-1"
-                            max="1"
-                            step="0.01"
-                            value={slot.pan}
-                            onChange={(event) => updateSlot(slot.id, { pan: Number(event.target.value) })}
-                            style={{ "--range-fill": `${(slot.pan + 1) * 50}%` }}
-                          />
-                        </div>
                         <div className="toggle-group">
                           <button
                             type="button"
                             className={`control-btn ${slot.solo ? "active" : ""}`}
                             aria-pressed={slot.solo}
                             onClick={() => updateSlot(slot.id, { solo: !slot.solo })}
-                          >SOLO</button>
+                          >{t("controls.solo")}</button>
                           <button
                             type="button"
                             className={`control-btn ${slot.mute ? "active" : ""}`}
                             aria-pressed={slot.mute}
                             onClick={() => updateSlot(slot.id, { mute: !slot.mute })}
-                          >MUTE</button>
-                          <span className="track-analysis-label">BPM <b>—</b></span>
+                          >{t("controls.mute")}</button>
+                          {(slot.mute || (hasSolo && !slot.solo)) && (
+                            <span className="track-analysis-label">{t("status.silent")}</span>
+                          )}
                         </div>
                       </div>
                     </div>

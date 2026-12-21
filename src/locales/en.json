@@ -22,7 +22,8 @@
     "noTracks": "No tracks loaded",
     "error": "An error occurred",
     "audioError": "This audio could not be opened. Try another file or format.",
-    "playbackError": "Could not start playback. Try again."
+    "playbackError": "Could not start playback. Try again.",
+    "silent": "Silent"
   },
   "track": {
     "track": "Track",
