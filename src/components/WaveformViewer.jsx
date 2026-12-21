@@ -6,6 +6,9 @@ import WaveSurfer from "wavesurfer.js";
 const WaveformViewer = ({ audioUrl }) => {
   const { t } = useTranslation();
   const [status, setStatus] = useState("loading");
+  const [playing, setPlaying] = useState(false);
+  const [playbackError, setPlaybackError] = useState(false);
+  const player = useRef(null);
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -23,6 +26,10 @@ const WaveformViewer = ({ audioUrl }) => {
       normalize: true,
     });
 
+    player.current = waveform;
+    waveform.on("play", () => setPlaying(true));
+    waveform.on("pause", () => setPlaying(false));
+    waveform.on("finish", () => setPlaying(false));
     let disposed = false;
     const failed = () => { if (!disposed) setStatus("audioError"); };
     waveform.on("ready", () => { if (!disposed) setStatus("ready"); });
@@ -31,9 +38,19 @@ const WaveformViewer = ({ audioUrl }) => {
 
     return () => {
       disposed = true;
+      player.current = null;
       waveform.destroy();
     };
   }, [audioUrl]);
+
+  const togglePlayback = async () => {
+    setPlaybackError(false);
+    try {
+      await player.current?.playPause();
+    } catch {
+      setPlaybackError(true);
+    }
+  };
 
   return (
     <div>
@@ -41,6 +58,14 @@ const WaveformViewer = ({ audioUrl }) => {
         <div className="waveform-container" ref={containerRef} />
         {status !== "ready" && <p className="waveform-status" role="status">{t(`status.${status}`)}</p>}
       </div>
+      {status === "ready" && (
+        <div className="waveform-transport">
+          <button type="button" className="control-btn" onClick={togglePlayback}>
+            {t(playing ? "controls.pause" : "controls.play")}
+          </button>
+          {playbackError && <span role="status">{t("status.playbackError")}</span>}
+        </div>
+      )}
     </div>
   );
 };

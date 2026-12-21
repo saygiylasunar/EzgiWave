@@ -6,3 +6,8 @@
   font-size: 0.82rem; color: #cfdfdb; background: #15272b;
   border-radius: 4px;
 }
+
+.waveform-transport {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px;
+}
+.waveform-transport .control-btn { min-height: 36px; }

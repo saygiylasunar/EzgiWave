@@ -21,7 +21,8 @@
     "loading": "Reading audio…",
     "noTracks": "No tracks loaded",
     "error": "An error occurred",
-    "audioError": "This audio could not be opened. Try another file or format."
+    "audioError": "This audio could not be opened. Try another file or format.",
+    "playbackError": "Could not start playback. Try again."
   },
   "track": {
     "track": "Track",
