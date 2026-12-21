@@ -1,7 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import "../styles/components/WaveformViewer.scss";
 import WaveSurfer from "wavesurfer.js";
 
 const WaveformViewer = ({ audioUrl }) => {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState("loading");
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -19,14 +23,26 @@ const WaveformViewer = ({ audioUrl }) => {
       normalize: true,
     });
 
-    waveform.load(audioUrl).catch(() => {
-      // An unsupported audio file should not cause an unhandled rejection.
-    });
+    let disposed = false;
+    const failed = () => { if (!disposed) setStatus("audioError"); };
+    waveform.on("ready", () => { if (!disposed) setStatus("ready"); });
+    waveform.on("error", failed);
+    waveform.load(audioUrl).catch(failed);
 
-    return () => waveform.destroy();
+    return () => {
+      disposed = true;
+      waveform.destroy();
+    };
   }, [audioUrl]);
 
-  return <div className="waveform-container" ref={containerRef} />;
+  return (
+    <div>
+      <div className="waveform-stage" aria-busy={status === "loading"}>
+        <div className="waveform-container" ref={containerRef} />
+        {status !== "ready" && <p className="waveform-status" role="status">{t(`status.${status}`)}</p>}
+      </div>
+    </div>
+  );
 };
 
 export default WaveformViewer;

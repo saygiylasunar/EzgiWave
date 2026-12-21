@@ -1,7 +1,8 @@
-.waveform-container {
-  width: 100%;
-  height: 64px;
-  margin-top: 1rem;
+.waveform-stage { position: relative; min-width: 0; }
+.waveform-container { width: 100%; border-radius: 4px; overflow: hidden; }
+.waveform-status {
+  position: absolute; inset: 0; margin: 0; padding: 10px;
+  display: grid; place-content: center; text-align: center;
+  font-size: 0.82rem; color: #cfdfdb; background: #15272b;
   border-radius: 4px;
-  overflow: hidden;
 }

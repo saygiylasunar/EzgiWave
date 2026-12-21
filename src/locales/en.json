@@ -18,9 +18,10 @@
     "removeTrack": "Remove Track"
   },
   "status": {
-    "loading": "Loading...",
+    "loading": "Reading audio…",
     "noTracks": "No tracks loaded",
-    "error": "An error occurred"
+    "error": "An error occurred",
+    "audioError": "This audio could not be opened. Try another file or format."
   },
   "track": {
     "track": "Track",
