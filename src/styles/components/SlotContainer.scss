@@ -636,3 +636,5 @@ $muted-light: #abbfc0;
   .add-slot-button, .control-btn, .remove-slot-button { transition: none; }
   .add-slot-button:hover { transform: none; }
 }
+
+.rack-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

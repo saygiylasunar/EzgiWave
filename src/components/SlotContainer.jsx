@@ -10,6 +10,7 @@ const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
 const SlotContainer = () => {
   const { t } = useTranslation();
+  const [pauseSignal, setPauseSignal] = useState(0);
   const [slots, setSlots] = useState([]);
   const [draggingFiles, setDraggingFiles] = useState(false);
   const [rejectedCount, setRejectedCount] = useState(0);
@@ -151,7 +152,14 @@ const SlotContainer = () => {
               <span className="eyebrow">01 / CHANNEL STRIP</span>
               <h2>Track rack</h2>
             </div>
-            <span className="track-total"><span className="track-total-dot" /> {String(slots.length).padStart(2, "0")} AUDIO FILES</span>
+            <div className="rack-tools">
+              {slots.length > 0 && (
+                <button type="button" className="control-btn" onClick={() => setPauseSignal((value) => value + 1)}>
+                  {t("controls.pauseAll")}
+                </button>
+              )}
+              <span className="track-total"><span className="track-total-dot" /> {String(slots.length).padStart(2, "0")} AUDIO FILES</span>
+            </div>
           </div>
 
           <div className="track-import-status" role="status">
@@ -197,6 +205,7 @@ const SlotContainer = () => {
                         <div className="waveform-caption"><span>WAVEFORM</span><span>PREVIEW</span></div>
                         <WaveformViewer
                           audioUrl={slot.audioUrl}
+                          pauseSignal={pauseSignal}
                           gain={slot.mute || (hasSolo && !slot.solo) ? 0 : slot.volume / 100}
                         />
                         <div className="waveform-bottom"><span>◦ AUDIO SIGNAL</span><span>LOCAL FILE</span></div>

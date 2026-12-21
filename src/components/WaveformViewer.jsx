@@ -8,7 +8,7 @@ const clock = (seconds) => {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 };
 
-const WaveformViewer = ({ audioUrl, gain }) => {
+const WaveformViewer = ({ audioUrl, gain, pauseSignal }) => {
   const { t } = useTranslation();
   const [status, setStatus] = useState("loading");
   const [duration, setDuration] = useState(0);
@@ -59,6 +59,10 @@ const WaveformViewer = ({ audioUrl, gain }) => {
   useEffect(() => {
     player.current?.setVolume(gain);
   }, [audioUrl, gain]);
+
+  useEffect(() => {
+    if (pauseSignal) player.current?.pause();
+  }, [pauseSignal]);
 
   const togglePlayback = async () => {
     setPlaybackError(false);
