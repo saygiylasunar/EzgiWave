@@ -17,7 +17,8 @@
     "addTrack": "Add Track",
     "removeTrack": "Remove Track",
     "pauseAll": "Pause all",
-    "playbackRate": "Playback speed"
+    "playbackRate": "Playback speed",
+    "loop": "Loop"
   },
   "status": {
     "loading": "Reading audio…",

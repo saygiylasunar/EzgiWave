@@ -10,6 +10,7 @@ const clock = (seconds) => {
 
 const WaveformViewer = ({ audioUrl, gain, pauseSignal }) => {
   const { t } = useTranslation();
+  const [loop, setLoop] = useState(false);
   const [rate, setRate] = useState(1);
   const [status, setStatus] = useState("loading");
   const [duration, setDuration] = useState(0);
@@ -65,6 +66,14 @@ const WaveformViewer = ({ audioUrl, gain, pauseSignal }) => {
     if (pauseSignal) player.current?.pause();
   }, [pauseSignal]);
 
+  const toggleLoop = () => {
+    const media = player.current?.getMediaElement();
+    if (media) {
+      media.loop = !loop;
+      setLoop(media.loop);
+    }
+  };
+
   const changeRate = (event) => {
     const next = Number(event.target.value);
     player.current?.setPlaybackRate(next, true);
@@ -110,6 +119,8 @@ const WaveformViewer = ({ audioUrl, gain, pauseSignal }) => {
               ))}
             </select>
           </label>
+          <button type="button" className={`control-btn${loop ? " active" : ""}`}
+            onClick={toggleLoop} aria-pressed={loop}>{t("controls.loop")}</button>
           {playbackError && <span role="status">{t("status.playbackError")}</span>}
         </div>
       )}
