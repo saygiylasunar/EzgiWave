@@ -14,3 +14,12 @@
 
 .waveform-seek { flex: 1 1 100px; min-width: 0; accent-color: #91edcc; }
 .waveform-clock { color: #a8c4be; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.waveform-rate select {
+  min-height: 36px; padding: 0 5px; border-radius: 6px;
+  border: 1px solid #426a6e; color: #cfdfdb; background: #15272b;
+}

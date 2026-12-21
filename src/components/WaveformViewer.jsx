@@ -10,6 +10,7 @@ const clock = (seconds) => {
 
 const WaveformViewer = ({ audioUrl, gain, pauseSignal }) => {
   const { t } = useTranslation();
+  const [rate, setRate] = useState(1);
   const [status, setStatus] = useState("loading");
   const [duration, setDuration] = useState(0);
   const [position, setPosition] = useState(0);
@@ -64,6 +65,12 @@ const WaveformViewer = ({ audioUrl, gain, pauseSignal }) => {
     if (pauseSignal) player.current?.pause();
   }, [pauseSignal]);
 
+  const changeRate = (event) => {
+    const next = Number(event.target.value);
+    player.current?.setPlaybackRate(next, true);
+    setRate(next);
+  };
+
   const togglePlayback = async () => {
     setPlaybackError(false);
     try {
@@ -95,6 +102,14 @@ const WaveformViewer = ({ audioUrl, gain, pauseSignal }) => {
               <span className="waveform-clock">{clock(position)} / {clock(duration)}</span>
             </>
           )}
+          <label className="waveform-rate">
+            <span className="visually-hidden">{t("controls.playbackRate")}</span>
+            <select value={rate} onChange={changeRate}>
+              {[0.5, 0.75, 1, 1.25, 1.5, 2].map((value) => (
+                <option value={value} key={value}>{value}×</option>
+              ))}
+            </select>
+          </label>
           {playbackError && <span role="status">{t("status.playbackError")}</span>}
         </div>
       )}

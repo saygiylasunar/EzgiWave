@@ -16,7 +16,8 @@
     "solo": "Solo",
     "addTrack": "Add Track",
     "removeTrack": "Remove Track",
-    "pauseAll": "Pause all"
+    "pauseAll": "Pause all",
+    "playbackRate": "Playback speed"
   },
   "status": {
     "loading": "Reading audio…",
