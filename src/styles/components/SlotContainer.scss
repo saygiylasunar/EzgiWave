@@ -642,3 +642,15 @@ $muted-light: #abbfc0;
 .track-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; }
 .track-actions .control-btn { min-width: 34px; min-height: 34px; padding: 0 5px; }
 .track-actions .control-btn:disabled { opacity: 0.36; cursor: default; }
+
+.track-name-button {
+  display: block; max-width: 100%; padding: 0; border: 0; text-align: left;
+  background: none; cursor: text;
+}
+.track-name-button:hover { text-decoration: underline; }
+.track-rename { display: flex; flex-wrap: wrap; gap: 5px; }
+.track-rename input {
+  min-width: 0; width: 100%; color: #e4f5ed; background: #15272b;
+  border: 1px solid #426a6e; border-radius: 4px; padding: 5px;
+}
+.track-details { min-width: 0; }

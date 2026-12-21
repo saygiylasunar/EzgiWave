@@ -20,7 +20,10 @@
     "playbackRate": "Playback speed",
     "loop": "Loop",
     "moveUp": "Move track up",
-    "moveDown": "Move track down"
+    "moveDown": "Move track down",
+    "trackName": "Track name",
+    "save": "Save",
+    "renameHint": "Rename track (source: {{file}})"
   },
   "status": {
     "loading": "Reading audio…",

@@ -11,6 +11,7 @@ const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 const SlotContainer = () => {
   const { t } = useTranslation();
   const [pauseSignal, setPauseSignal] = useState(0);
+  const [renaming, setRenaming] = useState(null);
   const [slots, setSlots] = useState([]);
   const [draggingFiles, setDraggingFiles] = useState(false);
   const [rejectedCount, setRejectedCount] = useState(0);
@@ -196,7 +197,26 @@ const SlotContainer = () => {
                       <div className="track-identity">
                         <span className="track-number">{String(index + 1).padStart(2, "0")}</span>
                         <div className="track-details">
-                          <strong className="slot-filename" title={slot.fileName}>{slot.fileName}</strong>
+                          {renaming === slot.id ? (
+                            <form className="track-rename" onSubmit={(event) => {
+                              event.preventDefault();
+                              const title = new FormData(event.currentTarget).get("title").trim();
+                              updateSlot(slot.id, { title });
+                              setRenaming(null);
+                            }}>
+                              <input autoFocus name="title" maxLength="120" aria-label={t("controls.trackName")}
+                                defaultValue={slot.title || slot.fileName}
+                                onKeyDown={(event) => { if (event.key === "Escape") setRenaming(null); }} />
+                              <button type="submit" className="control-btn">{t("controls.save")}</button>
+                              <button type="button" className="control-btn" onClick={() => setRenaming(null)}>
+                                {t("modals.cancel")}
+                              </button>
+                            </form>
+                          ) : (
+                            <button type="button" className="slot-filename track-name-button"
+                              title={t("controls.renameHint", { file: slot.fileName })}
+                              onClick={() => setRenaming(slot.id)}>{slot.title || slot.fileName}</button>
+                          )}
                           <span className="track-file-info">LOCAL AUDIO <span aria-hidden="true">·</span> {formatSize(slot.file.size)}</span>
                         </div>
                       </div>
